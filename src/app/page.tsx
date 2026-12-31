@@ -1,3 +1,4 @@
+import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { MetricsStrip } from "@/components/sections/MetricsStrip";
@@ -29,6 +30,7 @@ export default async function HomePage() {
       <ShowcaseSection projects={projects} />
       <ServicesSection services={services} />
       <ProcessAndStackSection />
+      <AboutSection settings={settings} />
       <TestimonialsSection testimonials={testimonials} />
       <ContactSection settings={settings} />
     </>

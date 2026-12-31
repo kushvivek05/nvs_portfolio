@@ -8,7 +8,7 @@ interface TestimonialsSectionProps {
 
 export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
   return (
-    <section className="border-b border-hairline bg-surface py-20 sm:py-24">
+    <section className="border-b border-hairline bg-canvas py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <FadeIn className="max-w-2xl">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
@@ -22,7 +22,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
         <StaggerGrid className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {testimonials.map((item) => (
             <StaggerItem key={`${item.author}-${item.company}`} className="h-full">
-              <blockquote className="flex h-full flex-col rounded-2xl border border-hairline bg-canvas p-6">
+              <blockquote className="flex h-full flex-col rounded-2xl border border-hairline bg-surface p-6">
                 <div className="flex items-center justify-between gap-2">
                   <Quote className="h-5 w-5 text-accent" aria-hidden="true" />
                   <span className="rounded-full border border-accent-border bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-medium text-accent">

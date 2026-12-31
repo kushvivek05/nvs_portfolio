@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -31,6 +31,19 @@ export function Navbar({ companyName, companySubtitle, tagline }: NavbarProps) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMobileOpen(false);
+    if (pathname === "/" && href.startsWith("/#")) {
+      const targetId = href.slice(2);
+      const element = document.getElementById(targetId);
+      if (element) {
+        event.preventDefault();
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.replaceState(null, "", href);
+      }
+    }
+  };
+
   return (
     <header className="bg-surface-glass sticky top-0 z-40 border-b border-hairline backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8 lg:px-10">
@@ -51,6 +64,7 @@ export function Navbar({ companyName, companySubtitle, tagline }: NavbarProps) {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={(event) => handleNavClick(event, link.href)}
                 className={`text-sm font-medium transition-colors ${
                   isActive ? "text-ink" : "text-ink-secondary hover:text-ink"
                 }`}
@@ -65,6 +79,7 @@ export function Navbar({ companyName, companySubtitle, tagline }: NavbarProps) {
           <ThemeSwitcher />
           <Link
             href="/#contact"
+            onClick={(event) => handleNavClick(event, "/#contact")}
             className="inline-flex h-9 items-center justify-center rounded-lg bg-cta-bg px-4 text-sm font-medium text-cta-text transition-colors hover:bg-cta-hover"
           >
             Start a Project
@@ -100,7 +115,7 @@ export function Navbar({ companyName, companySubtitle, tagline }: NavbarProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(event) => handleNavClick(event, link.href)}
                 className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink"
               >
                 {link.label}
@@ -108,7 +123,7 @@ export function Navbar({ companyName, companySubtitle, tagline }: NavbarProps) {
             ))}
             <Link
               href="/#contact"
-              onClick={() => setMobileOpen(false)}
+              onClick={(event) => handleNavClick(event, "/#contact")}
               className="mt-2 inline-flex h-11 items-center justify-center rounded-lg bg-cta-bg px-4 text-sm font-medium text-cta-text transition-colors hover:bg-cta-hover"
             >
               Start a Project

@@ -40,7 +40,7 @@ export function ProcessAndStackSection() {
           ))}
         </StaggerGrid>
 
-        <div id="about" className="mt-20 scroll-mt-20 border-t border-hairline pt-16">
+        <div id="stack" className="mt-20 scroll-mt-20 border-t border-hairline pt-16">
           <FadeIn className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
