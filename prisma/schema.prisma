@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum ThemeMode {
+  light
+  dark
+}
+
+enum InquiryStatus {
+  NEW
+  REVIEWED
+  ARCHIVED
+}
+
+model ThemeConfig {
+  id           Int       @id @default(autoincrement())
+  slug         String    @unique @db.VarChar(64)
+  name         String    @db.VarChar(120)
+  description  String    @db.VarChar(255)
+  mode         ThemeMode @default(light)
+  tokens       Json
+  isDefault    Boolean   @default(false) @map("is_default")
+  enabled      Boolean   @default(true)
+  displayOrder Int       @default(0) @map("display_order")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("theme_configs")
+}
+
+model SiteSetting {
+  id               Int      @id @default(1)
+  companyName      String   @map("company_name") @db.VarChar(80)
+  companySubtitle  String   @map("company_subtitle") @db.VarChar(40)
+  tagline          String   @db.VarChar(255)
+  description      String   @db.Text
+  email            String   @db.VarChar(160)
+  location         String   @db.VarChar(120)
+  availability     String   @db.VarChar(120)
+  responseSla      String   @map("response_sla") @db.VarChar(80)
+  activeThemeSlug  String   @map("active_theme_slug") @db.VarChar(64)
+  allowThemeSwitch Boolean  @default(true) @map("allow_theme_switch")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+model Project {
+  id                     Int      @id @default(autoincrement())
+  slug                   String   @unique @db.VarChar(96)
+  title                  String   @db.VarChar(140)
+  tagline                String   @db.VarChar(255)
+  summary                String   @db.Text
+  primaryCategory        String   @map("primary_category") @db.VarChar(64)
+  categories             Json
+  year                   String   @db.VarChar(16)
+  timeline               String   @db.VarChar(48)
+  client                 String   @db.VarChar(120)
+  featured               Boolean  @default(true)
+  published              Boolean  @default(true)
+  displayOrder           Int      @default(0) @map("display_order")
+  coverImage             String   @map("cover_image") @db.VarChar(255)
+  highlightPills         Json     @map("highlight_pills")
+  metrics                Json
+  techStack              Json     @map("tech_stack")
+  deliverables           Json
+  challenge              String   @db.Text
+  solution               String   @db.Text
+  architectureHighlights Json     @map("architecture_highlights")
+  liveUrl                String?  @map("live_url") @db.VarChar(255)
+  githubUrl              String?  @map("github_url") @db.VarChar(255)
+  createdAt              DateTime @default(now()) @map("created_at")
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  @@index([published, displayOrder])
+  @@index([featured])
+  @@map("projects")
+}
+
+model Service {
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique @db.VarChar(64)
+  title        String   @db.VarChar(120)
+  description  String   @db.Text
+  icon         String   @db.VarChar(40)
+  deliverables Json
+  displayOrder Int      @default(0) @map("display_order")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("services")
+}
+
+model Testimonial {
+  id           Int      @id @default(autoincrement())
+  author       String   @db.VarChar(120)
+  role         String   @db.VarChar(120)
+  company      String   @db.VarChar(120)
+  quote        String   @db.Text
+  outcome      String   @db.VarChar(120)
+  displayOrder Int      @default(0) @map("display_order")
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("testimonials")
+}
+
+model Inquiry {
+  id           Int           @id @default(autoincrement())
+  name         String        @db.VarChar(120)
+  email        String        @db.VarChar(160)
+  company      String?       @db.VarChar(140)
+  projectTypes Json          @map("project_types")
+  budgetRange  String        @map("budget_range") @db.VarChar(64)
+  brief        String        @db.Text
+  status       InquiryStatus @default(NEW)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  @@index([status, createdAt])
+  @@map("inquiries")
+}

@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: nvs_portfolio_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: nvs_password
+      MYSQL_DATABASE: nvs_portfolio
+    ports:
+      - "3306:3306"
+    volumes:
+      - nvs_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pnvs_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  nvs_mysql_data:

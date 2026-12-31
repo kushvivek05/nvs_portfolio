@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-surface-subtle: var(--theme-surface-subtle);
+  --color-hairline: var(--theme-border);
+  --color-hairline-hover: var(--theme-border-hover);
+  --color-ink: var(--theme-ink);
+  --color-ink-secondary: var(--theme-ink-secondary);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-accent: var(--theme-accent);
+  --color-accent-soft: var(--theme-accent-soft);
+  --color-accent-border: var(--theme-accent-border);
+  --color-accent-fg: var(--theme-accent-fg);
+  --color-cta-bg: var(--theme-cta-bg);
+  --color-cta-hover: var(--theme-cta-hover);
+  --color-cta-text: var(--theme-cta-text);
+  --color-status-dot: var(--theme-status-dot);
+}
+
+:root {
+  color-scheme: light;
+  --theme-canvas: #fafafa;
+  --theme-surface: #ffffff;
+  --theme-surface-subtle: #f4f4f5;
+  --theme-border: #e4e4e7;
+  --theme-border-hover: #d4d4d8;
+  --theme-ink: #0a0a0a;
+  --theme-ink-secondary: #52525b;
+  --theme-ink-muted: #71717a;
+  --theme-accent: #2563eb;
+  --theme-accent-soft: #eff6ff;
+  --theme-accent-border: #bfdbfe;
+  --theme-accent-fg: #ffffff;
+  --theme-cta-bg: #0a0a0a;
+  --theme-cta-hover: #27272a;
+  --theme-cta-text: #ffffff;
+  --theme-grid-dot: #d4d4d8;
+  --theme-status-dot: #10b981;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--theme-canvas);
+  color: var(--theme-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--theme-canvas);
+  color: var(--theme-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Theme-reactive subtle editorial dot grid */
+.bg-editorial-grid {
+  background-image: radial-gradient(var(--theme-grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.hero-grid-mask {
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* Theme-reactive translucent sticky navbar */
+.bg-surface-glass {
+  background-color: color-mix(in srgb, var(--theme-surface) 90%, transparent);
+}
+
+/* Crisp accent keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
