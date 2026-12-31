@@ -12,6 +12,7 @@ import { FadeIn } from "@/components/MotionPrimitives";
 
 interface ContactSectionProps {
   settings: SiteSettingsData;
+  asPage?: boolean;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -24,7 +25,8 @@ interface SubmittedReceipt {
   projectTypes: string[];
 }
 
-export function ContactSection({ settings }: ContactSectionProps) {
+export function ContactSection({ settings, asPage = false }: ContactSectionProps) {
+  const Heading = asPage ? "h1" : "h2";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -143,9 +145,13 @@ export function ContactSection({ settings }: ContactSectionProps) {
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
               Start a Project
             </span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <Heading
+              className={`mt-2 font-display font-bold tracking-tight text-ink ${
+                asPage ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"
+              }`}
+            >
               Let’s build something durable together.
-            </h2>
+            </Heading>
             <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
               Share your timeline, technical scope, or product vision. An engineering partner will
               respond directly with next steps.

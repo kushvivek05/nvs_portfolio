@@ -4,6 +4,7 @@ import type { ServiceData, ServiceIconKey } from "@/data/defaults";
 
 interface ServicesSectionProps {
   services: ServiceData[];
+  asPage?: boolean;
 }
 
 function ServiceIcon({ name }: { name: ServiceIconKey }) {
@@ -24,7 +25,8 @@ function ServiceIcon({ name }: { name: ServiceIconKey }) {
   }
 }
 
-export function ServicesSection({ services }: ServicesSectionProps) {
+export function ServicesSection({ services, asPage = false }: ServicesSectionProps) {
+  const Heading = asPage ? "h1" : "h2";
   return (
     <section id="services" className="scroll-mt-20 border-b border-hairline bg-surface py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -32,9 +34,13 @@ export function ServicesSection({ services }: ServicesSectionProps) {
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
             Services & Capabilities
           </span>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <Heading
+            className={`mt-2 font-display font-bold tracking-tight text-ink ${
+              asPage ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"
+            }`}
+          >
             Full-cycle engineering from architecture to launch.
-          </h2>
+          </Heading>
           <p className="mt-3 text-base leading-relaxed text-ink-secondary">
             Senior product engineers, systems architects, and designers partnering directly with
             your team to ship durable software.

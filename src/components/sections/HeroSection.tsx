@@ -55,14 +55,14 @@ export function HeroSection({ settings }: HeroSectionProps) {
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Link
-              href="/#work"
+              href="/work"
               className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-cta-bg px-6 text-sm font-medium text-cta-text transition-colors hover:bg-cta-hover"
             >
               Explore Showcase
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex h-11 items-center justify-center rounded-lg border border-hairline bg-surface px-6 text-sm font-medium text-ink transition-colors hover:border-hairline-hover hover:bg-surface-subtle"
             >
               Start a Project

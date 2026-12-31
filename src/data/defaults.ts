@@ -108,9 +108,9 @@ export interface InquiryData {
 
 export const NAV_LINKS = [
   { label: "Work", href: "/work" },
-  { label: "Services", href: "/#services" },
-  { label: "Process", href: "/#process" },
-  { label: "About", href: "/#about" },
+  { label: "Services", href: "/services" },
+  { label: "Process", href: "/process" },
+  { label: "About", href: "/about" },
 ] as const;
 
 export const SOCIAL_LINKS = [

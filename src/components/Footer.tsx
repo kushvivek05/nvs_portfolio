@@ -64,7 +64,7 @@ export function Footer({ settings }: FooterProps) {
               ))}
               <li>
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="text-ink-secondary transition-colors hover:text-ink"
                 >
                   Contact
@@ -81,7 +81,7 @@ export function Footer({ settings }: FooterProps) {
               {CAPABILITY_LINKS.map((item) => (
                 <li key={item}>
                   <Link
-                    href="/#services"
+                    href="/services"
                     className="text-ink-secondary transition-colors hover:text-ink"
                   >
                     {item}

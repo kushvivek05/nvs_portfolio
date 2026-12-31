@@ -4,6 +4,7 @@ import type { SiteSettingsData } from "@/data/defaults";
 
 interface AboutSectionProps {
   settings: SiteSettingsData;
+  asPage?: boolean;
 }
 
 const PILLARS = [
@@ -40,7 +41,8 @@ const PRINCIPLES = [
   "Clean documentation and smooth internal team handoff",
 ] as const;
 
-export function AboutSection({ settings }: AboutSectionProps) {
+export function AboutSection({ settings, asPage = false }: AboutSectionProps) {
+  const Heading = asPage ? "h1" : "h2";
   return (
     <section
       id="about"
@@ -52,9 +54,13 @@ export function AboutSection({ settings }: AboutSectionProps) {
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
               About {settings.companyName}
             </span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <Heading
+              className={`mt-2 font-display font-bold tracking-tight text-ink ${
+                asPage ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"
+              }`}
+            >
               Built on Network, Visibility, and Stability.
-            </h2>
+            </Heading>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
               {settings.companyName} is an{" "}
               <span className="font-semibold text-ink">{settings.tagline}</span> partner dedicated

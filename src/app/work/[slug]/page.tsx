@@ -219,7 +219,7 @@ export default async function CaseStudyPage({
                   Let’s discuss architecture, timeline, and engineering scope for your product.
                 </p>
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-cta-bg px-4 text-sm font-medium text-cta-text transition-colors hover:bg-cta-hover"
                 >
                   Build Something Similar

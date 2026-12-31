@@ -1,7 +1,8 @@
 import { FadeIn, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 import { PROCESS_STEPS, TECH_STACK } from "@/data/defaults";
 
-export function ProcessAndStackSection() {
+export function ProcessAndStackSection({ asPage = false }: { asPage?: boolean } = {}) {
+  const Heading = asPage ? "h1" : "h2";
   return (
     <section id="process" className="scroll-mt-20 border-b border-hairline bg-canvas py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -9,9 +10,13 @@ export function ProcessAndStackSection() {
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
             How We Build
           </span>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <Heading
+            className={`mt-2 font-display font-bold tracking-tight text-ink ${
+              asPage ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"
+            }`}
+          >
             Predictable delivery engineered around clear milestones.
-          </h2>
+          </Heading>
         </FadeIn>
 
         <StaggerGrid className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

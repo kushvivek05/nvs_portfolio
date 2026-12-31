@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -31,18 +31,8 @@ export function Navbar({ companyName, companySubtitle, tagline }: NavbarProps) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
-  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-    setMobileOpen(false);
-    if (pathname === "/" && href.startsWith("/#")) {
-      const targetId = href.slice(2);
-      const element = document.getElementById(targetId);
-      if (element) {
-        event.preventDefault();
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.history.replaceState(null, "", href);
-      }
-    }
-  };
+  const isRouteActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="bg-surface-glass sticky top-0 z-40 border-b border-hairline backdrop-blur-md">
@@ -58,15 +48,16 @@ export function Navbar({ companyName, companySubtitle, tagline }: NavbarProps) {
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
           {NAV_LINKS.map((link) => {
-            const isActive =
-              link.href === "/work" ? pathname.startsWith("/work") : pathname === link.href;
+            const isActive = isRouteActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={(event) => handleNavClick(event, link.href)}
+                aria-current={isActive ? "page" : undefined}
                 className={`text-sm font-medium transition-colors ${
-                  isActive ? "text-ink" : "text-ink-secondary hover:text-ink"
+                  isActive
+                    ? "text-accent"
+                    : "text-ink-secondary hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -78,8 +69,7 @@ export function Navbar({ companyName, companySubtitle, tagline }: NavbarProps) {
         <div className="hidden items-center gap-2.5 md:flex">
           <ThemeSwitcher />
           <Link
-            href="/#contact"
-            onClick={(event) => handleNavClick(event, "/#contact")}
+            href="/contact"
             className="inline-flex h-9 items-center justify-center rounded-lg bg-cta-bg px-4 text-sm font-medium text-cta-text transition-colors hover:bg-cta-hover"
           >
             Start a Project
@@ -111,19 +101,27 @@ export function Navbar({ companyName, companySubtitle, tagline }: NavbarProps) {
           className="border-t border-hairline bg-surface px-4 py-4 shadow-sm sm:px-8 md:hidden"
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={(event) => handleNavClick(event, link.href)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = isRouteActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-accent-soft text-accent"
+                      : "text-ink-secondary hover:bg-surface-subtle hover:text-ink"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
             <Link
-              href="/#contact"
-              onClick={(event) => handleNavClick(event, "/#contact")}
+              href="/contact"
+              onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex h-11 items-center justify-center rounded-lg bg-cta-bg px-4 text-sm font-medium text-cta-text transition-colors hover:bg-cta-hover"
             >
               Start a Project
