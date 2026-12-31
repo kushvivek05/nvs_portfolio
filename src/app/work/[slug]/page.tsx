@@ -19,9 +19,38 @@ export async function generateMetadata({
   if (!project) {
     return { title: "Project Not Found" };
   }
+  const title = `${project.title} — Case Study`;
   return {
-    title: `${project.title} — Case Study`,
+    title,
     description: project.summary,
+    alternates: {
+      canonical: `/work/${project.slug}`,
+    },
+    openGraph: {
+      title,
+      description: project.summary,
+      url: `/work/${project.slug}`,
+      type: "article",
+      images: [
+        {
+          url: project.coverImage,
+          alt: `${project.title} — ${project.tagline}`,
+        },
+        {
+          url: "/og-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: "NVS — Network • Visibility • Stability | AI & Digital Transformation Solution",
+          type: "image/jpeg",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: project.summary,
+      images: [project.coverImage],
+    },
   };
 }
 

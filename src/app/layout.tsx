@@ -35,17 +35,34 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical: "/",
     },
+    icons: {
+      icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/logo.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
     openGraph: {
       title,
       description: settings.description,
       url: siteUrl,
       siteName: settings.companyName,
       type: "website",
+      images: [
+        {
+          url: "/og-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: `${settings.companyName} — ${settings.companySubtitle} | ${settings.tagline}`,
+          type: "image/jpeg",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: settings.description,
+      images: ["/og-image.jpg"],
     },
   };
 }
@@ -80,7 +97,8 @@ export default async function RootLayout({
     name: settings.companyName,
     description: settings.description,
     url: siteUrl,
-    logo: `${siteUrl}/icon.svg`,
+    logo: `${siteUrl}/logo.png`,
+    image: `${siteUrl}/og-image.jpg`,
     email: settings.email,
     slogan: settings.tagline,
   };
