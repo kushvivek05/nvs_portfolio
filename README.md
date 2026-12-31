@@ -36,10 +36,15 @@ Use an existing local MySQL 8 instance **or** start the included Docker Compose 
 docker compose up -d
 ```
 
-Apply migrations and seed default themes, settings, showcase projects, services, and testimonials:
+Create the `nvs_portfolio` database (`utf8mb4_unicode_ci`), apply all versioned migrations, and seed default themes, settings, showcase projects, services, and testimonials in one command:
 ```bash
-npx prisma migrate deploy
-npm run db:seed
+npm run db:setup
+```
+Or run each step individually:
+```bash
+npm run db:create          # runs CREATE DATABASE IF NOT EXISTS ... utf8mb4_unicode_ci
+npx prisma migrate deploy  # applies prisma/migrations/*
+npm run db:seed            # seeds default content idempotently
 ```
 For local schema changes, run:
 ```bash

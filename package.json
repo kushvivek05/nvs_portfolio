@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "db:create": "tsx prisma/ensure-db.ts",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "db:setup": "npm run db:create && prisma migrate deploy && prisma db seed",
     "db:studio": "prisma studio"
   },
   "prisma": {
@@ -23,6 +25,7 @@
     "@prisma/client": "^6.6.0",
     "framer-motion": "^12.12.0",
     "lucide-react": "^0.511.0",
+    "mysql2": "^3.27.0",
     "next": "^15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
